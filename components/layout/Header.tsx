@@ -131,7 +131,7 @@ export default function Header() {
 
             {/* CTA Button */}
             <a
-              className={`hidden md:inline-flex max-w-[10rem] items-center justify-center px-5 py-2.5 text-center leading-tight text-[13px] font-medium rounded-xl transition-all no-underline ${
+              className={`hidden md:inline-flex max-w-[12rem] items-center justify-center px-5 py-2.5 text-center leading-tight text-[13px] font-medium rounded-xl transition-all no-underline ${
                 isScrolled
                   ? "bg-[#1f2a1f] dark:bg-white text-[#ffffff] dark:text-zinc-900 hover:opacity-90"
                   : "bg-white/90 dark:bg-zinc-800 text-[#1f2a1f] dark:text-zinc-100 hover:bg-white dark:hover:bg-zinc-700"

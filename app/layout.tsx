@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Ecofy Africa | Msaidizi wa Mkulima",
   description:
-    "Ecofy huwasaidia wakulima kupanga msimu, kufuata kazi za shamba na kutunza kumbukumbu kwa urahisi.",
+    "Ecofy Kilimo huwasaidia wakulima kupanga msimu, kufuata kazi za shamba na kutunza kumbukumbu kwa urahisi.",
   keywords:
     "agriculture, farming, agritech, Tanzania, Africa, farm intelligence, market access, smallholder farmers",
   icons: {

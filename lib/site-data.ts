@@ -31,6 +31,13 @@ export interface Navigation {
   solutions: Solution[];
 }
 
+export interface Product {
+  name: string;
+  description: string;
+  status: "live" | "coming-soon";
+  link?: NavLink;
+}
+
 export interface HeroSlide {
   eyebrow: string;
   title: string;
@@ -227,6 +234,14 @@ export interface PainPointsCopy {
   description: string;
 }
 
+export interface ProductsSectionCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+  liveLabel: string;
+  comingSoonLabel: string;
+}
+
 export interface JoinBetaCopy {
   eyebrow: string;
 }
@@ -341,6 +356,7 @@ export interface SiteUi {
   aboutSection: AboutSectionCopy;
   pillarsSection: PillarsSectionCopy;
   appWalkthrough: AppWalkthroughCopy;
+  productsSection: ProductsSectionCopy;
   painPointsSection: PainPointsCopy;
   productHighlights: ProductHighlightsCopy;
   joinBeta: JoinBetaCopy;
@@ -365,6 +381,7 @@ export interface SiteUi {
 export interface SiteContent {
   navigation: Navigation;
   heroSlides: HeroSlide[];
+  products: Product[];
   services: Service[];
   about: About;
   pillars: Pillar[];
@@ -390,6 +407,12 @@ export interface SiteContent {
 export const APP_BASE_URL = "https://app.ecofy.co.tz";
 export const APP_LOGIN_URL = `${APP_BASE_URL}/login`;
 export const APP_REGISTER_URL = `${APP_BASE_URL}/register`;
+export const COMPANY_LEGAL_DETAILS = {
+  name: "Ecofy Africa Limited",
+  address: "Kijitonyama, Kinondoni, Dar es Salaam",
+  phone: "+255 749 498 117",
+  phoneRaw: "+255749498117",
+};
 export const defaultSiteLocale: SiteLocale = "sw";
 
 export function isSiteLocale(value: string | null | undefined): value is SiteLocale {
@@ -406,7 +429,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       subtitle: "Farm Intelligence Platform",
       logo: "/ecoo full with text no boundaries logo.png",
       icon: "/ecofy icon.png",
-      cta: { label: "Open App", href: APP_LOGIN_URL },
+      cta: { label: "Open Ecofy Kilimo", href: APP_LOGIN_URL },
       links: [
         { label: "Home", href: "/" },
         { label: "About Us", href: "/about-us" },
@@ -415,37 +438,52 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       ],
       solutions: [
         {
-          title: "Ecofy",
+          title: "Ecofy Kilimo",
           href: "/how-we-help-clients",
           description:
             "A complete platform for Tanzanian farmers to plan, manage, and track farm work.",
         },
         {
-          title: "Predict",
-          href: "/how-we-help-clients#predict",
+          title: "Ecofy Score (coming soon)",
+          href: "/#products",
           description:
-            "Climate and crop price forecasting that helps farmers plan before a season begins.",
+            "A score built from a farmer's own farm records, to share with lenders and insurers when the farmer agrees.",
         },
         {
-          title: "Guide",
-          href: "/how-we-help-clients#guide",
+          title: "Ecofy Market (coming soon)",
+          href: "/#products",
           description:
-            "An AI assistant and milestone workflow that supports decisions from planting to sale.",
-        },
-        {
-          title: "Reward",
-          href: "/how-we-help-clients#reward",
-          description:
-            "A gamified incentive system that turns strong farming practice into real-world benefits.",
+            "Daily crop prices from markets across Tanzania, so farmers and buyers know what a crop is worth before they trade.",
         },
       ],
     },
+    products: [
+      {
+        name: "Ecofy Kilimo",
+        description:
+          "Plan your season, keep farm records, and follow weather, crop health and costs in one place.",
+        status: "live",
+        link: { label: "Open Ecofy Kilimo", href: APP_LOGIN_URL },
+      },
+      {
+        name: "Ecofy Score",
+        description:
+          "A score built from a farmer's own farm records, to share with lenders and insurers when the farmer agrees.",
+        status: "coming-soon",
+      },
+      {
+        name: "Ecofy Market",
+        description:
+          "Daily crop prices from markets across Tanzania, so farmers and buyers know what a crop is worth before they trade.",
+        status: "coming-soon",
+      },
+    ],
     heroSlides: [
       {
         eyebrow: "Plan · Record · Track",
         title: "Manage your farm. Grow with confidence. Earn more.",
         description:
-          "Ecofy helps farmers plan daily work, keep clear records, track costs, monitor crops, and know what needs attention across the farm.",
+          "Ecofy Kilimo helps farmers plan daily work, keep clear records, track costs, monitor crops, and know what needs attention across the farm.",
         image: "/uploads/2023/03/1-1.png",
         primary: { label: "Explore how it works", href: "/how-we-help-clients" },
         secondary: { label: "Get started", href: APP_REGISTER_URL },
@@ -462,7 +500,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     ],
     services: [
       {
-        title: "Ecofy One",
+        title: "Ecofy Kilimo",
         description:
           "The complete product combining Predict, Guide, and Reward in one platform for confident decisions from planting to sale.",
         href: "/how-we-help-clients",
@@ -489,10 +527,10 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     about: {
       title: "Ecofy Africa",
       description:
-        "Ecofy is a digital platform that helps farmers in Tanzania manage daily farm work and make confident decisions.",
-      platformTitle: "Ecofy Platform",
+        "Ecofy Kilimo is a digital platform that helps farmers in Tanzania manage daily farm work and make confident decisions.",
+      platformTitle: "Ecofy Kilimo Platform",
       platformDescription:
-        "Ecofy combines climate forecasting, farm guidance, milestone tracking, and market intelligence in one workflow.",
+        "Ecofy Kilimo combines climate forecasting, farm guidance, milestone tracking, and market intelligence in one workflow.",
       image: "/uploads/2023/03/gerolds.png",
       href: "/about-us",
     },
@@ -652,7 +690,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       },
     ],
     betaCta: {
-      title: "Open the Ecofy App",
+      title: "Open the Ecofy Kilimo App",
       description:
         "Sign in if you already have access, or create your account to start managing farms, monitoring fields, and using market intelligence in the live product.",
       buttonLabel: "Create account",
@@ -670,13 +708,13 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     ],
     posts: [
       {
-        title: "How Ecofy turns market signals into selling decisions",
+        title: "How Ecofy Kilimo turns market signals into selling decisions",
         category: "AgriTech",
         date: "February 22, 2023",
         image: "/uploads/2023/02/1d-360x250.png",
         href: "/blog-left-sidebar",
         excerpt:
-          "A look at how Ecofy uses price direction, regional comparisons, and timing signals to support better selling choices.",
+          "A look at how Ecofy Kilimo uses price direction, regional comparisons, and timing signals to support better selling choices.",
       },
       {
         title: "What a farm workspace should show every day",
@@ -714,13 +752,13 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         { label: "How We Help", href: "/how-we-help-clients" },
       ],
       resourceLinks: [
-        { label: "Open App", href: APP_LOGIN_URL },
+        { label: "Open Ecofy Kilimo", href: APP_LOGIN_URL },
         { label: "How We Help", href: "/how-we-help-clients" },
         { label: "Create Account ↗", href: APP_REGISTER_URL },
       ],
       connectLinks: [
-        { label: "Instagram", href: "#" },
-        { label: "LinkedIn", href: "#" },
+        { label: "Instagram", href: "https://www.instagram.com/ecofyafrica/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/ecofy-africa" },
         { label: "Email", href: "mailto:info@ecofy.co.tz" },
       ],
       copyright:
@@ -731,7 +769,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         "To help farmers in Tanzania manage farm activities and make confident decisions using clear, timely information.",
       story: [
         "Ecofy Africa was founded to give farmers in Tanzania simple tools and information for managing their farms with confidence.",
-        "We built Ecofy as a digital platform that combines localized crop data, climate patterns, and market intelligence tailored to each farmer's land and crop conditions.",
+        "We built Ecofy Kilimo as a digital platform that combines localized crop data, climate patterns, and market intelligence tailored to each farmer's land and crop conditions.",
         "From planting through harvest, farmers are guided through structured milestones and tasks that improve outcomes and unlock tangible rewards.",
       ],
       vision:
@@ -786,7 +824,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Predict",
         tagline: "Plan ahead with confidence",
         description:
-          "Ecofy's Predict capability combines localized climate data with crop price forecasting so farmers can plan before committing resources to a season.",
+          "Ecofy Kilimo's Predict capability combines localized climate data with crop price forecasting so farmers can plan before committing resources to a season.",
         features: [
           "Localized climate pattern analysis for your specific region",
           "Crop price forecasting based on historical and live market data",
@@ -801,7 +839,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Guide",
         tagline: "Expert support at every step",
         description:
-          "Ecofy's Guide capability provides an AI assistant and milestone workflow that supports farmers through decisions from planting to final sale.",
+          "Ecofy Kilimo's Guide capability provides an AI assistant and milestone workflow that supports farmers through decisions from planting to final sale.",
         features: [
           "AI assistant for real-time farming questions and decisions",
           "Structured milestones from planting through harvest",
@@ -816,7 +854,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Reward",
         tagline: "Good farming pays off",
         description:
-          "Ecofy's Reward capability is a gamified incentive system that turns strong farming practices into tangible benefits.",
+          "Ecofy Kilimo's Reward capability is a gamified incentive system that turns strong farming practices into tangible benefits.",
         features: [
           "Earn XP for completing milestones and following best practices",
           "Unlock benefits like inputs, financing, and premium market access",
@@ -864,16 +902,24 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       },
       appWalkthrough: {
         eyebrow: "App walkthrough",
-        title: "See how Ecofy works across the full farm workflow",
+        title: "See how Ecofy Kilimo works across the full farm workflow",
         description:
           "Follow the farmer journey from farm setup and monitoring to operations, guidance, and market insight.",
         tabListLabel: "App screens",
+      },
+      productsSection: {
+        eyebrow: "Our products",
+        title: "One company, three products for agriculture",
+        description:
+          "Ecofy Africa builds digital tools for farmers and the people who work with them. Ecofy Kilimo is available today.",
+        liveLabel: "Available now",
+        comingSoonLabel: "Coming soon",
       },
       painPointsSection: {
         eyebrow: "Problems farmers face",
         title: "Farming should not depend on guesswork",
         description:
-          "Ecofy brings the information and guidance a farmer needs into one simple place.",
+          "Ecofy Kilimo brings the information and guidance a farmer needs into one simple place.",
       },
       productHighlights: {
         eyebrow: "What's inside",
@@ -902,7 +948,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         submitLabel: "Send inquiry",
         supportEyebrow: "Direct support line",
         supportTitle: "Need help getting started?",
-        supportTags: ["24/7 response", "Regional coordination", "Rapid escalation"],
+        supportTags: ["Phone and email support", "Regional coordination", "Rapid escalation"],
       },
       blogList: {
         allCategoryLabel: "All",
@@ -952,7 +998,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
             eyebrow: "About Us",
             title: "Helping farmers manage their farms with confidence",
             subtitle:
-              "Ecofy combines localized crop data, climate patterns, and market intelligence into actionable, personalized insights.",
+              "Ecofy Kilimo combines localized crop data, climate patterns, and market intelligence into actionable, personalized insights.",
             breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us" }],
             backgroundImage: "/uploads/2023/03/corn-vs-maize-01.webp",
           },
@@ -971,7 +1017,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
             breadcrumbs: [{ label: "Home", href: "/" }, { label: "How We Help" }],
             backgroundImage: "/uploads/2021/03/hm-2-counter-bg.jpg",
           },
-          ctaTitle: "Ready to move from learning to using Ecofy?",
+          ctaTitle: "Ready to move from learning to using Ecofy Kilimo?",
           ctaDescription:
             "Start in the live app. Sign in if your account already exists, or create one and begin setting up your first farm workspace.",
           signInLabel: "Sign in",
@@ -1019,7 +1065,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       subtitle: "Msaidizi wa Mkulima",
       logo: "/ecoo full with text no boundaries logo.png",
       icon: "/ecofy icon.png",
-      cta: { label: "Fungua Ecofy", href: APP_LOGIN_URL },
+      cta: { label: "Fungua Ecofy Kilimo", href: APP_LOGIN_URL },
       links: [
         { label: "Nyumbani", href: "/" },
         { label: "Kuhusu", href: "/about-us" },
@@ -1028,37 +1074,52 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       ],
       solutions: [
         {
-          title: "Ecofy",
+          title: "Ecofy Kilimo",
           href: "/how-we-help-clients",
           description:
             "Msaidizi mmoja wa kupanga, kufanya kazi za shamba na kufuatilia maendeleo.",
         },
         {
-          title: "Panga mapema",
-          href: "/how-we-help-clients#predict",
+          title: "Ecofy Score (inakuja hivi karibuni)",
+          href: "/#products",
           description:
-            "Jua hali ya hewa na zao linalofaa kabla ya msimu kuanza.",
+            "Alama inayotokana na kumbukumbu za shamba za mkulima mwenyewe, ya kuonyesha benki na kampuni za bima kwa idhini yake.",
         },
         {
-          title: "Pata mwongozo",
-          href: "/how-we-help-clients#guide",
+          title: "Ecofy Market (inakuja hivi karibuni)",
+          href: "/#products",
           description:
-            "Pata maelekezo rahisi kutoka kupanda hadi kuvuna na kuuza.",
-        },
-        {
-          title: "Pata manufaa",
-          href: "/how-we-help-clients#reward",
-          description:
-            "Fuatilia kazi nzuri za shamba na upate nafasi ya manufaa zaidi.",
+            "Bei za mazao za kila siku kutoka masoko ya Tanzania, ili wakulima na wanunuzi wajue thamani ya zao kabla ya biashara.",
         },
       ],
     },
+    products: [
+      {
+        name: "Ecofy Kilimo",
+        description:
+          "Panga msimu, weka kumbukumbu za shamba, na fuatilia hali ya hewa, afya ya mazao na gharama sehemu moja.",
+        status: "live",
+        link: { label: "Fungua Ecofy Kilimo", href: APP_LOGIN_URL },
+      },
+      {
+        name: "Ecofy Score",
+        description:
+          "Alama inayotokana na kumbukumbu za shamba za mkulima mwenyewe, ya kuonyesha benki na kampuni za bima kwa idhini yake.",
+        status: "coming-soon",
+      },
+      {
+        name: "Ecofy Market",
+        description:
+          "Bei za mazao za kila siku kutoka masoko ya Tanzania, ili wakulima na wanunuzi wajue thamani ya zao kabla ya biashara.",
+        status: "coming-soon",
+      },
+    ],
     heroSlides: [
       {
         eyebrow: "Panga · Rekodi · Fuatilia",
         title: "Simamia shamba lako. Lima kwa uhakika. Pata faida zaidi.",
         description:
-          "Ecofy huwasaidia wakulima kupanga kazi, kuweka kumbukumbu, kufuatilia gharama na mazao, na kujua jambo muhimu linalofuata shambani.",
+          "Ecofy Kilimo huwasaidia wakulima kupanga kazi, kuweka kumbukumbu, kufuatilia gharama na mazao, na kujua jambo muhimu linalofuata shambani.",
         image: "/uploads/2023/03/1-1.png",
         primary: { label: "Ona jinsi inavyofanya kazi", href: "/how-we-help-clients" },
         secondary: { label: "Anza sasa", href: APP_REGISTER_URL },
@@ -1067,7 +1128,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         eyebrow: "Hatua moja baada ya nyingine",
         title: "Jua kazi inayofuata shambani",
         description:
-          "Kuanzia kupanda hadi kuvuna, Ecofy hukuonyesha kazi muhimu, hukukumbusha kwa wakati na hukusaidia kuona maendeleo yako.",
+          "Kuanzia kupanda hadi kuvuna, Ecofy Kilimo hukuonyesha kazi muhimu, hukukumbusha kwa wakati na hukusaidia kuona maendeleo yako.",
         image: "/uploads/2023/03/2.png",
         primary: { label: "Ona uwezo wa jukwaa", href: "/how-we-help-clients" },
         secondary: { label: "Mfahamu Ecofy", href: "/about-us" },
@@ -1075,7 +1136,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     ],
     services: [
       {
-        title: "Huduma zote za Ecofy",
+        title: "Ecofy Kilimo",
         description:
           "Panga msimu, fuata kazi na hifadhi kumbukumbu zako sehemu moja.",
         href: "/how-we-help-clients",
@@ -1102,10 +1163,10 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     about: {
       title: "Ecofy Africa",
       description:
-        "Ecofy ni msaidizi rahisi anayemsaidia mkulima kufanya maamuzi ya kila siku kwa uhakika.",
-      platformTitle: "Msaada wa Ecofy",
+        "Ecofy Kilimo ni msaidizi rahisi anayemsaidia mkulima kufanya maamuzi ya kila siku kwa uhakika.",
+      platformTitle: "Msaada wa Ecofy Kilimo",
       platformDescription:
-        "Ecofy huweka hali ya hewa, maelekezo ya shamba, kumbukumbu na bei za sokoni sehemu moja.",
+        "Ecofy Kilimo huweka hali ya hewa, maelekezo ya shamba, kumbukumbu na bei za sokoni sehemu moja.",
       image: "/uploads/2023/03/gerolds.png",
       href: "/about-us",
     },
@@ -1147,7 +1208,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     cta: {
       title: "Anza kusimamia shamba lako kwa urahisi",
       supportingText:
-        "Ecofy hukusaidia kupanga, kufanya kazi kwa wakati na kutunza kumbukumbu ili ulime kwa uhakika zaidi.",
+        "Ecofy Kilimo hukusaidia kupanga, kufanya kazi kwa wakati na kutunza kumbukumbu ili ulime kwa uhakika zaidi.",
       href: APP_REGISTER_URL,
     },
     appScreens: [
@@ -1265,7 +1326,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
       },
     ],
     betaCta: {
-      title: "Anza kutumia Ecofy",
+      title: "Anza kutumia Ecofy Kilimo",
       description:
         "Ingia kama una akaunti, au fungua akaunti ili uanze kupanga kazi, kutunza kumbukumbu na kuona bei za sokoni.",
       buttonLabel: "Tengeneza akaunti",
@@ -1283,13 +1344,13 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
     ],
     posts: [
       {
-        title: "Jinsi Ecofy inavyogeuza ishara za soko kuwa maamuzi ya kuuza",
+        title: "Jinsi Ecofy Kilimo inavyogeuza ishara za soko kuwa maamuzi ya kuuza",
         category: "Teknolojia ya Kilimo",
         date: "22 Februari 2023",
         image: "/uploads/2023/02/1d-360x250.png",
         href: "/blog-left-sidebar",
         excerpt:
-          "Mtazamo wa jinsi Ecofy inavyotumia mwelekeo wa bei na tofauti za maeneo kusaidia maamuzi bora ya kuuza.",
+          "Mtazamo wa jinsi Ecofy Kilimo inavyotumia mwelekeo wa bei na tofauti za maeneo kusaidia maamuzi bora ya kuuza.",
       },
       {
         title: "Kitu gani eneo la kazi la shamba linapaswa kuonyesha kila siku",
@@ -1327,13 +1388,13 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         { label: "Tunavyosaidia", href: "/how-we-help-clients" },
       ],
       resourceLinks: [
-        { label: "Fungua Ecofy", href: APP_LOGIN_URL },
+        { label: "Fungua Ecofy Kilimo", href: APP_LOGIN_URL },
         { label: "Tunavyosaidia", href: "/how-we-help-clients" },
         { label: "Tengeneza Akaunti ↗", href: APP_REGISTER_URL },
       ],
       connectLinks: [
-        { label: "Instagram", href: "#" },
-        { label: "LinkedIn", href: "#" },
+        { label: "Instagram", href: "https://www.instagram.com/ecofyafrica/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/ecofy-africa" },
         { label: "Barua pepe", href: "mailto:info@ecofy.co.tz" },
       ],
       copyright:
@@ -1344,7 +1405,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         "Kuwasaidia wakulima Tanzania kusimamia shughuli za shamba na kufanya maamuzi kwa uhakika kwa kutumia taarifa rahisi na za wakati.",
       story: [
         "Ecofy Africa ilianzishwa kuwapa wakulima Tanzania njia rahisi ya kupanga kazi, kuweka kumbukumbu na kufanya maamuzi kwa uhakika.",
-        "Tulijenga Ecofy kama jukwaa la kidijitali linalounganisha data ya mazao, mifumo ya hali ya hewa, na akili ya soko kulingana na ardhi na zao la kila mkulima.",
+        "Tulijenga Ecofy Kilimo kama jukwaa la kidijitali linalounganisha data ya mazao, mifumo ya hali ya hewa, na akili ya soko kulingana na ardhi na zao la kila mkulima.",
         "Kuanzia kupanda hadi mavuno, wakulima huongozwa kupitia hatua na kazi zinazoboresha matokeo na kufungua zawadi halisi.",
       ],
       vision:
@@ -1399,7 +1460,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Panga mapema",
         tagline: "Panga mapema kwa uhakika",
         description:
-          "Ecofy hukuonyesha hali ya hewa na makadirio ya bei ili upange kabla ya kutumia fedha na pembejeo.",
+          "Ecofy Kilimo hukuonyesha hali ya hewa na makadirio ya bei ili upange kabla ya kutumia fedha na pembejeo.",
         features: [
           "Uchambuzi wa hali ya hewa kwa eneo lako mahususi",
           "Utabiri wa bei za mazao kwa kutumia data ya soko ya kihistoria na ya sasa",
@@ -1414,7 +1475,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Pata mwongozo",
         tagline: "Msaada wa kitaalamu kila hatua",
         description:
-          "Ecofy hutoa maelekezo rahisi yanayokusaidia kuanzia kupanda hadi kuvuna na kuuza.",
+          "Ecofy Kilimo hutoa maelekezo rahisi yanayokusaidia kuanzia kupanda hadi kuvuna na kuuza.",
         features: [
           "Majibu rahisi kwa maswali yako ya kilimo",
           "Hatua zilizopangwa kutoka kupanda hadi mavuno",
@@ -1429,7 +1490,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         title: "Pata manufaa",
         tagline: "Kilimo bora kinalipa",
         description:
-          "Ecofy hutambua kazi nzuri za shamba na kukupa nafasi ya kupata manufaa.",
+          "Ecofy Kilimo hutambua kazi nzuri za shamba na kukupa nafasi ya kupata manufaa.",
         features: [
           "Ongeza maendeleo yako kwa kukamilisha kazi na kufuata mbinu bora",
           "Fungua manufaa kama pembejeo, ufadhili, na masoko bora",
@@ -1476,17 +1537,25 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         ctaButtonLabel: "Tengeneza akaunti →",
       },
       appWalkthrough: {
-        eyebrow: "Jinsi Ecofy inavyotumika",
+        eyebrow: "Jinsi Ecofy Kilimo inavyotumika",
         title: "Kila unachohitaji kwa shamba lako sehemu moja",
         description:
           "Ona hali ya hewa, kazi za kufanya, kumbukumbu, maelekezo na bei za sokoni.",
-        tabListLabel: "Sehemu za Ecofy",
+        tabListLabel: "Sehemu za Ecofy Kilimo",
+      },
+      productsSection: {
+        eyebrow: "Bidhaa zetu",
+        title: "Kampuni moja, bidhaa tatu za kilimo",
+        description:
+          "Ecofy Africa hutengeneza zana za kidijitali kwa wakulima na wanaofanya kazi nao. Ecofy Kilimo inapatikana sasa.",
+        liveLabel: "Inapatikana sasa",
+        comingSoonLabel: "Inakuja hivi karibuni",
       },
       painPointsSection: {
         eyebrow: "Changamoto za mkulima",
         title: "Kilimo hakipaswi kuwa cha kubahatisha",
         description:
-          "Ecofy huweka taarifa na maelekezo muhimu sehemu moja ili ufanye maamuzi kwa urahisi.",
+          "Ecofy Kilimo huweka taarifa na maelekezo muhimu sehemu moja ili ufanye maamuzi kwa urahisi.",
       },
       productHighlights: {
         eyebrow: "Msaada unaopata",
@@ -1515,7 +1584,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
         submitLabel: "Tuma ombi",
         supportEyebrow: "Namba ya msaada",
         supportTitle: "Unahitaji msaada wa kuanza?",
-        supportTags: ["Msaada kila siku", "Msaada wa karibu", "Majibu ya haraka"],
+        supportTags: ["Msaada kwa simu na barua pepe", "Msaada wa karibu", "Majibu ya haraka"],
       },
       blogList: {
         allCategoryLabel: "Yote",
@@ -1565,7 +1634,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
             eyebrow: "Kuhusu",
             title: "Kuwasaidia wakulima kusimamia mashamba kwa uhakika",
             subtitle:
-              "Ecofy linaunganisha data ya mazao, hali ya hewa, na akili ya soko kuwa mwongozo wa vitendo unaomfaa mkulima.",
+              "Ecofy Kilimo linaunganisha data ya mazao, hali ya hewa, na akili ya soko kuwa mwongozo wa vitendo unaomfaa mkulima.",
             breadcrumbs: [{ label: "Nyumbani", href: "/" }, { label: "Kuhusu" }],
             backgroundImage: "/uploads/2023/03/corn-vs-maize-01.webp",
           },
@@ -1584,7 +1653,7 @@ const siteContentByLocale: Record<SiteLocale, SiteContent> = {
             breadcrumbs: [{ label: "Nyumbani", href: "/" }, { label: "Tunavyosaidia" }],
             backgroundImage: "/uploads/2021/03/hm-2-counter-bg.jpg",
           },
-          ctaTitle: "Uko tayari kuhamia kutoka kujifunza hadi kutumia Ecofy?",
+          ctaTitle: "Uko tayari kuhamia kutoka kujifunza hadi kutumia Ecofy Kilimo?",
           ctaDescription:
             "Ingia kama tayari una akaunti, au tengeneza akaunti na uweke shamba lako la kwanza.",
           signInLabel: "Ingia",

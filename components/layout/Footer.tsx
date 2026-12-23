@@ -2,6 +2,7 @@
 
 import AnimatedSection, { AnimatedItem } from "@/components/ui/AnimatedSection";
 import { useSiteContent } from "@/components/providers/site-language-provider";
+import { COMPANY_LEGAL_DETAILS } from "@/lib/site-data";
 
 export default function Footer() {
   const { footer, ui } = useSiteContent();
@@ -81,6 +82,18 @@ export default function Footer() {
 
       <AnimatedSection animation="fade-up" delay={400}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 border-t border-[#1f2a1f]/8 dark:border-zinc-800/60">
+          <address className="mb-4 not-italic text-sm leading-relaxed text-[#5f695d] dark:text-zinc-400">
+            <strong className="block font-semibold text-[#1f2a1f] dark:text-zinc-100">
+              {COMPANY_LEGAL_DETAILS.name}
+            </strong>
+            <span className="block">{COMPANY_LEGAL_DETAILS.address}</span>
+            <a
+              href={`tel:${COMPANY_LEGAL_DETAILS.phoneRaw}`}
+              className="hover:text-[#1f2a1f] dark:hover:text-white transition-colors no-underline"
+            >
+              {COMPANY_LEGAL_DETAILS.phone}
+            </a>
+          </address>
           <p className="text-xs text-[#4d6b2f] dark:text-indigo-400">
             {footer.copyright}
           </p>

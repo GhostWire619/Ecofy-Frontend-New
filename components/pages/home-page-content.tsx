@@ -8,6 +8,7 @@ import ProductHighlights from "@/components/sections/ProductHighlights";
 import JoinBetaSection from "@/components/sections/JoinBetaSection";
 import PartnersSection from "@/components/sections/PartnersSection";
 import ContactSection from "@/components/sections/ContactSection";
+import ProductsSection from "@/components/sections/ProductsSection";
 import PainPointsSection from "@/components/sections/PainPointsSection";
 
 export default function HomePageContent() {
@@ -29,6 +30,7 @@ export default function HomePageContent() {
       <div className="bg-gradient-to-b from-[#eae8e5] to-white dark:from-[#09090b] dark:to-[#09090b]">
         <PartnersSection partners={partners} />
       </div>
+      <ProductsSection />
       <PainPointsSection />
       <PillarsSection pillars={pillars} cta={cta} />
       <AppWalkthrough screens={appScreens} />
